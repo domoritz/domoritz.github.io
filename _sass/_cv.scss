@@ -2,7 +2,6 @@
 
 #cv {
   line-height: 1.5;
-  overflow: scroll;
 
   /* It's not good to hide links but looks better in a CV. */
   a {
@@ -128,7 +127,6 @@
   }
 
   .container {
-    min-width: 480px;
     max-width: 800px;
   }
 
@@ -182,7 +180,6 @@
   /* Link back to homepage */
 
   .back {
-    min-width: 480px;  /* same as container */
     padding: 0.6rem 1rem;
     background-color: $grey-color-dark;
     color: #fff;
@@ -195,6 +192,85 @@
 
   .back a:hover {
     text-decoration: none;
+  }
+
+  /* Small screens have no room for the column with dates on the left. */
+  @include media-query($on-palm) {
+    .container > *, .pub > * {
+      margin-left: 0;
+    }
+
+    h1, h1>a:hover {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    .header-columns {
+      flex-direction: column;
+    }
+
+    .header-columns > div:last-child {
+      width: auto;
+    }
+
+    .right-align {
+      text-align: left;
+    }
+
+    /* The date and the location move to a line below the title. */
+    .date-container:not(.cv-talk) {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+
+      .fill, h3 {
+        order: -1;
+        flex-basis: 100%;
+      }
+
+      .date, time {
+        width: auto;
+        padding-right: 0;
+        color: $grey-color;
+      }
+
+      .right {
+        padding-left: 0;
+      }
+
+      .right:not(:empty)::before {
+        content: "\00a0· ";
+      }
+    }
+
+    /* Positions have no paragraph that separates them. */
+    .date-container:not(.cv-talk) + div:not(.patent) {
+      margin-bottom: calc($spacing-unit / 2);
+    }
+
+    /* Talks keep the date on the left, in a narrower column. */
+    .cv-talk {
+      align-items: baseline;
+
+      time {
+        width: 4.5rem;
+        padding-right: 0;
+        text-align: left;
+      }
+    }
+
+    .ref-container {
+      width: auto;
+      margin-right: 0.4em;
+      color: $grey-color;
+    }
+
+    .award {
+      white-space: normal;
+    }
   }
 
   @media print {
