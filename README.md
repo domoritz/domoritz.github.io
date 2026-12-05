@@ -1,5 +1,14 @@
 # Website
 
+## Publications
+
+Each file in `_publications` needs a `date` (`YYYY-MM-DD`) in its front matter.
+Papers are grouped by the year of `date` and sorted newest first.
+Use the date the paper was first published: the DOI publication date, otherwise
+the arXiv v1 date, otherwise the venue date. The year should match the
+venue year (e.g., the conference year), so prefer a date from that year.
+Jekyll rejects a malformed `date`, but a missing one sorts the paper to the top.
+
 ## Paper previews
 
 The Publications page shows pre-rendered AVIF paper thumbnails.
