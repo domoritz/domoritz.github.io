@@ -14,6 +14,7 @@ title: CV
   <div>
     <p>
       {{ site.data.cv.tagline }}<br/>
+      <span class="no-print"><i class="fa-solid fa-file-pdf muted"></i> <a href="{{ '/assets/dominik_cv.pdf' | relative_url }}">PDF version</a></span>
     </p>
   </div>
   <div>
@@ -21,7 +22,6 @@ title: CV
       {% for contact in site.data.cv.contact %}
         <li><i class="{{ contact.icon }} muted"></i> <a href="{{ contact.url }}">{{ contact.text }}</a></li>
       {% endfor %}
-      <li class="no-print"><i class="fa-solid fa-file-pdf muted"></i> <a href="{{ '/assets/dominik_cv.pdf' | relative_url }}">PDF version</a></li>
     </ul>
   </div>
 </div>
