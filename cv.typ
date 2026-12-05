@@ -19,8 +19,7 @@
 
 // Colors from _sass/_vars.scss. The yellow is darker so that it is legible on paper.
 #let brand = rgb("#b00")
-#let grey = rgb("#6b6b6b")
-#let muted = text.with(fill: grey)
+#let muted = text.with(fill: rgb("#6b6b6b"))
 #let gold = text.with(fill: rgb("#ffc000").darken(25%))
 #let small = text.with(size: 0.8em)
 
@@ -63,16 +62,18 @@
   if url == none { return body }
   link(if url.starts-with("/") { site.url + url } else { url }, body)
 }
-// An icon of the website. The generated stylesheet has them as URL-encoded SVGs.
-#let icon(class) = {
-  let svg = read("_sass/_icons.scss")
+// An icon of the website in the color of the text. The generated stylesheet has the icons
+// as URL-encoded SVGs.
+#let icons = read("_sass/_icons.scss")
+#let icon(class) = context {
+  let svg = icons
     .match(regex("\\." + class + " \\{\\s+--icon: url\\(\"data:image/svg\\+xml,(.+?)\"\\)"))
     .captures
     .first()
     .replace("%3C", "<")
     .replace("%3E", ">")
-    .replace("<svg", "<svg fill='" + grey.to-hex() + "'")
-  pdf.artifact(box(height: 0.85em, baseline: 0.12em, image(bytes(svg))))
+    .replace("<svg", "<svg fill='" + text.fill.to-hex() + "'")
+  pdf.artifact(box(height: 0.73em, image(bytes(svg))))
 }
 #let person(name) = {
   let info = people.at(name, default: (:))
@@ -104,15 +105,22 @@
   let arxiv = pub.at("arxiv", default: none)
   let pdf = pub.at("pdf", default: if arxiv != none { "https://arxiv.org/pdf/" + arxiv + ".pdf" })
   let links = (
-    PDF: pdf,
-    Project: pub.at("link", default: none),
-    Article: pub.at("blog", default: none),
-    Video: pub.at("video", default: none),
-    Bibtex: if "doi" in pub {
-      "https://www.doi2bib.org/bib/" + pub.doi
-    } else if arxiv != none {
-      "https://arxiv2bibtex.org/?q=" + arxiv
-    },
+    ("fa-file-pdf", "PDF", pdf),
+    ("fa-link", "Project", pub.at("link", default: none)),
+    ("fa-newspaper", "Article", pub.at("blog", default: none)),
+    ("fa-film", "Video", pub.at("video", default: none)),
+    (
+      "fa-book",
+      "Bibtex",
+      if "doi" in pub {
+        "https://www.doi2bib.org/bib/" + pub.doi
+      } else if arxiv != none {
+        "https://arxiv2bibtex.org/?q=" + arxiv
+      },
+    ),
+  )
+  let award-icon(award) = icon(
+    if award == "Best Paper" { "fa-trophy" } else if "Test-of-Time" in award { "fa-clock" } else { "fa-award" },
   )
 
   entry(
@@ -127,9 +135,9 @@
       [#if "venue" in pub [,] #parse-date(pub.date).year().]
     },
     small(muted(
-      links.pairs().filter(((_, url)) => url != none).map(((name, url)) => maybe-link(url, name)).join(h(1em)),
+      links.filter(((.., url)) => url != none).map(((class, name, url)) => [#icon(class) #maybe-link(url, name)]).join(h(1em)),
     )),
-    ..pub.at("awards", default: ()).map(award => strong(gold(award))),
+    ..pub.at("awards", default: ()).map(award => strong(gold[#award-icon(award) #award])),
   )
 }
 
@@ -143,7 +151,7 @@
     column-gutter: 0.6em,
     row-gutter: leading,
     align: (center, left),
-    ..cv.contact.map(contact => (icon(contact.icon), link(contact.url, contact.text))).flatten(),
+    ..cv.contact.map(contact => (muted(icon(contact.icon)), link(contact.url, contact.text))).flatten(),
   ),
 )
 
