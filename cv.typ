@@ -40,15 +40,20 @@
     #counter(page).display("1 / 1", both: true)
   ]),
 )
-#set text(font: "Inter", size: 10pt)
+// The cost avoids a single word on the last line of a paragraph. It only has an effect with
+// optimized line breaks.
+#set text(font: "Inter", size: 10pt, costs: (runt: 1000%))
+#set par(linebreaks: "optimized")
 // As on the website, strong text and headings are medium instead of bold.
 #set strong(delta: 100)
+#show title: set text(size: 24pt)
 #show heading: set text(fill: brand, weight: "medium")
 #show heading: set block(above: 1.4em, below: 0.75em)
 
-// Typeset the straight quotes in the data as typographic quotes.
+// Typeset the straight quotes and the dots in the data as typographic quotes and ellipses.
 #show "'": smartquote(double: false)
 #show "\"": smartquote()
+#show "...": "…"
 
 #let md = cmarker.render
 #let years(value) = str(value).replace("-", "–")
@@ -73,7 +78,9 @@
     .replace("%3C", "<")
     .replace("%3E", ">")
     .replace("<svg", "<svg fill='" + text.fill.to-hex() + "'")
-  pdf.artifact(box(height: 0.73em, image(bytes(svg))))
+  // As on the website, icons are as tall as the font size and centered on the capital
+  // letters. The negative padding keeps them from making their line taller.
+  pdf.artifact(box(pad(y: -0.135em, image(bytes(svg), height: 1em))))
 }
 #let person(name) = {
   let info = people.at(name, default: (:))
