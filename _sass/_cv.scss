@@ -125,9 +125,11 @@
     color: $grey-color;
   }
 
+  /* Inline blocks so that lines break between awards and not after an icon. */
   .award {
+    display: inline-block;
+    margin-right: 1em;
     color: $yellow-color;
-    white-space: nowrap;
   }
 
   ul {
@@ -258,10 +260,6 @@
       width: auto;
       margin-right: 0.4em;
       color: $grey-color;
-    }
-
-    .award {
-      white-space: normal;
     }
   }
 
