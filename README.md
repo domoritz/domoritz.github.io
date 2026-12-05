@@ -37,19 +37,14 @@ which is excluded from the built site; the preview is displayed without a PDF li
 
 ## CV
 
-The CV has an HTML version (`cv.html`) and a PDF version (`cv.typ`, built with
-[Typst](https://typst.app)). Both render the same data from `_data` and
-`_publications`; text that only appears in the CV is in `_data/cv.yml`.
-The deploy workflow builds the PDF on every commit. To build it locally:
+`cv.html` and `cv.typ` (the PDF version) render the same data. When sections or
+fields of the CV change, update both. Text that only appears in the CV goes in
+`_data/cv.yml`. To build the PDF locally (`typst watch` rebuilds on changes):
 
 ```sh
 typst compile cv.typ assets/dominik_cv.pdf --font-path _fonts \
   --input publications="$(ls _publications)"
 ```
-
-Use `typst watch` instead of `typst compile` to rebuild on changes.
-The PDF is not checked in. When sections or fields of the CV change, update both
-`cv.html` and `cv.typ`.
 
 ## Write
 
