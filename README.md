@@ -2,13 +2,12 @@
 
 ## Publications
 
-Each file in `_publications` needs a `pubdate` in its front matter: `YYYY-MM-DD`,
-or `YYYY-MM` when the day isn't known. Papers are grouped by its year and sorted
-newest first; a month-only date sorts after the dated papers of that month.
+Each file in `_publications` needs a `date` (`YYYY-MM-DD`) in its front matter.
+Papers are grouped by the year of `date` and sorted newest first.
 Use the date the paper was first published: the DOI publication date, otherwise
-the arXiv v1 date, otherwise the venue month. The year should match the
+the arXiv v1 date, otherwise the venue date. The year should match the
 venue year (e.g., the conference year), so prefer a date from that year.
-The build fails if a publication's `pubdate` is missing or malformed.
+The build fails if a publication has no `date` or a malformed one.
 
 ## Paper previews
 

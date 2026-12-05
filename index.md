@@ -49,13 +49,13 @@ During my first year at UW, I received support from the [Fulbright program](http
 ## Featured <a href="{{ "/publications/" | relative_url }}">Publications</a>
 
 <div class="featured-publications">
-  {% assign sorted_publications = site.publications | sort: 'pubdate' | reverse %}
+  {% assign sorted_publications = site.publications | sort: 'date' | reverse %}
   {% for pub in sorted_publications %}
     {% if pub.highlight %}
       <a href="{{ pub.pdf }}" class="publication">
         <strong>{{ pub.title }}</strong>
         <span class="authors">{% for author in pub.authors %}{{ author }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>.
-        <i>{% if pub.venue %}{{ pub.venue }}, {% endif %}{{ pub.pubdate | slice: 0, 4 }}</i>.
+        <i>{% if pub.venue %}{{ pub.venue }}, {% endif %}{{ pub.date | date: "%Y" }}</i>.
         {% for award in pub.awards %}<br/><span class="award"><i class="fas fa-{% if award == "Best Paper" %}trophy{% elsif award contains "Test-of-Time" %}clock{% else %}award{% endif %}" aria-hidden="true"></i> {{ award }}</span>{% endfor %}
       </a>
     {% endif %}

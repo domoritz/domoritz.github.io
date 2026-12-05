@@ -1,4 +1,4 @@
-{% assign pub_year = pub.pubdate | slice: 0, 4 %}
+{% assign pub_year = pub.date | date: "%Y" %}
 {% capture anchor %}{% if pub.id %}{{ pub.id }}{% else %}{{ (pub.title | slugify) }}{% endif %}{% endcapture %}
 
 {% capture pub_json %}{"title":{{ pub.title | jsonify }},"year":{{ pub_year | plus: 0 | jsonify }}{% if pub.authors %},"authors":{{ pub.authors | jsonify }}{% endif %}{% if pub.awards %},"awards":{{ pub.awards | jsonify }}{% endif %}{% if pub.tags %},"tags":{{ pub.tags | jsonify }}{% endif %}{% if pub.type %},"type":{{ pub.type | jsonify }}{% endif %}{% if pub.venue_tags %},"venue_tags":{{ pub.venue_tags | jsonify }}{% endif %}{% if pub.highlight %},"highlight":{{ pub.highlight | jsonify }}{% endif %},"content":{{ pub.content | strip_html | normalize_whitespace | jsonify }}}{% endcapture %}
@@ -28,7 +28,7 @@
         --> in {{ pub.venue_location }}<!--
       {% endif %}
       -->{% if pub.venue_url %}</a>{% endif %}
-      <time datetime="{{ pub.pubdate }}">{{ pub_year }}</time>
+      <time datetime="{{ pub.date | date: "%Y-%m-%d" }}">{{ pub_year }}</time>
     </div>
   {% endif %}
 
