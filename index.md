@@ -49,7 +49,7 @@ During my first year at UW, I received support from the [Fulbright program](http
 ## Featured <a href="{{ "/publications/" | relative_url }}">Publications</a>
 
 <div class="featured-publications">
-  {% assign sorted_publications = site.publications | sort: 'year' | reverse %}
+  {% assign sorted_publications = site.publications | sort: 'date' | reverse %}
   {% for pub in sorted_publications %}
     {% if pub.highlight %}
       <a href="{{ pub.pdf }}" class="publication">

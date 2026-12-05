@@ -1,5 +1,12 @@
 # Website
 
+## Publications
+
+Each file in `_publications` needs a `year` and a `date` (`YYYY-MM-DD`) in its front matter.
+Papers are grouped by `year` and sorted newest first by `date` within each year.
+Use the date the paper was first published: the DOI publication date if it
+falls in that year, otherwise the arXiv v1 date. If neither applies, use the venue date.
+
 ## Paper previews
 
 The Publications page shows pre-rendered AVIF paper thumbnails.
