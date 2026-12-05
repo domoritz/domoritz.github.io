@@ -19,12 +19,7 @@ Find me on [GitHub](https://github.com/domoritz), the [Fediverse](https://vis.so
 </div>
 
 <div class="me" markdown="1">
-<picture>
-  <source srcset='/images/dominik_cmu.avif' type='image/avif' />
-  <img
-    src='/images/dominik_cmu.jpg'
-    alt='Dominik Moritz'>
-</picture>
+<img src='/images/dominik_cmu.avif' alt='Dominik Moritz'>
 
 {:.no-list}
 * <a href="mailto:{{ site.email }}">{{ site.email }}</a>
