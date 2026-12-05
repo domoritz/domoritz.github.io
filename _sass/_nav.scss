@@ -28,10 +28,7 @@ nav {
 
     opacity: 0.75;
 
-    // The underline is a shadow and not a border. A browser can style links
-    // before this stylesheet has loaded and then run the transition from that
-    // state. A border would fade out from the default blue link color, while a
-    // shadow starts from none.
+    // Not a border: that can flash blue while the page loads.
     box-shadow: inset 0 -1px 0 transparent;
 
     transition: opacity 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
