@@ -31,11 +31,13 @@
 #set page(
   paper: "us-letter",
   margin: (left: 4.2cm, rest: 2cm),
-  footer: small(muted[
-    CV of Dominik Moritz, #datetime.today().display("[month repr:long] [year]").
-    Latest version at www.domoritz.de/cv.
+  footer: context small(muted[
+    #if here().page() == 1 [
+      #datetime.today().display("[month repr:long] [year]").
+      Latest version at www.domoritz.de/cv.
+    ]
     #h(1fr)
-    #context counter(page).display("1 / 1", both: true)
+    #counter(page).display("1 / 1", both: true)
   ]),
 )
 #set text(font: "Inter", size: 10pt)
