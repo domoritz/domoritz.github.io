@@ -121,14 +121,11 @@
   )
 }
 
+#title[Dominik Moritz]
+
 #grid(
   columns: (1fr, auto),
-  align: horizon,
-  [
-    #title[Dominik Moritz]
-
-    #cv.tagline
-  ],
+  cv.tagline,
   grid(
     columns: 2,
     column-gutter: 0.6em,
