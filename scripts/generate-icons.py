@@ -1,23 +1,14 @@
 #!/usr/bin/env python3
-"""Generate _sass/_icons.scss from the Font Awesome Free SVGs.
-
-The site only uses a handful of icons, so instead of loading the Font Awesome
-stylesheet and webfonts, each icon is inlined into the stylesheet as a CSS mask.
-The markup stays the same as with Font Awesome (`<i class="fas fa-link"></i>`).
+"""Generate _sass/_icons.scss, the site's icons as CSS masks, from Font Awesome Free.
 
 To use a new icon, add it to ICONS below and run:
 
     python3 scripts/generate-icons.py
 
-`--check` verifies, without network access, that every `fa-*` class used in the
-site has an icon and that the stylesheet matches ICONS. The deploy workflow runs
-it so that a missing icon fails the build instead of silently rendering nothing.
+CI runs `--check`, which fails if a `fa-*` class is used without an icon.
 
-License: the icons are from Font Awesome Free and licensed under CC BY 4.0
-(https://fontawesome.com/license/free). The attribution comment in HEADER is
-kept in the compiled CSS (`/*!` survives Sass compression); do not remove it.
-The path data is embedded unmodified. Brand icons are trademarks of their
-owners and should only be used to refer to the respective brand.
+Do not remove the attribution comment in HEADER: the icons' license (CC BY 4.0)
+requires it in the compiled CSS.
 """
 
 import argparse
@@ -31,11 +22,8 @@ SOURCE = f"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{VERSION}/
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_sass/_icons.scss"
 
-# CSS class (without the "fa-" prefix) -> Font Awesome style/icon, i.e. the path
-# of the SVG in https://github.com/FortAwesome/Font-Awesome/tree/6.x/svgs.
-# The class can be any name; older Font Awesome names such as "archive" are kept
-# so that existing markup works. Each class maps to one style, whether the
-# markup says "fas", "far", or "fab".
+# CSS class (without the "fa-" prefix) -> style/icon, the path of the SVG in
+# https://github.com/FortAwesome/Font-Awesome/tree/6.x/svgs.
 ICONS = {
     "anchor": "solid/anchor",
     "apple": "brands/apple",
