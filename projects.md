@@ -13,6 +13,8 @@ Here are some projects I have worked on for school, work, or fun. You can find t
 
 <div class="grid">
   {% for project in site.data.projects %}
-    {% include project.html project=project %}
+    {% comment %}Load the first rows eagerly; they are likely above the fold.{% endcomment %}
+    {% assign lazy = false %}{% if forloop.index > 6 %}{% assign lazy = true %}{% endif %}
+    {% include project.html project=project lazy=lazy %}
   {% endfor %}
 </div>

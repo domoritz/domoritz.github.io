@@ -142,7 +142,7 @@
 - title: Vega Embed
   code: http://github.com/vega/vega-embed
   demo: https://beta.observablehq.com/@domoritz/hello-vega-embed
-  image: embed.gif
+  image: embed.avif
   description: "I maintain Vega-Embed, a library to embed Vega and Vega-Lite visualizations on the web."
 
 - title: JSON Schema Generator

@@ -20,7 +20,7 @@ layout: default
   <div class="blog-links">
   {% if page.previous.url %}
     <div>
-      <i class="fas fa-md fa-chevron-left"></i>
+      <i class="fas fa-chevron-left"></i>
       <a href="{{ page.previous.url | relative_url }}" title="Previous Post: {{ page.previous.title }}">{{ page.previous.title }}</a>
     </div>
   {% else %}
@@ -29,7 +29,7 @@ layout: default
   {% if page.next.url %}
     <div>
       <a href="{{page.next.url | relative_url}}" title="Next Post: {{page.Next.title}}">{{ page.next.title }}</a>
-      <i class="fas fa-md fa-chevron-right"></i>
+      <i class="fas fa-chevron-right"></i>
     </div>
   {% else %}
     <span class="spacer"></span>

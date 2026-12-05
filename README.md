@@ -46,6 +46,19 @@ typst compile cv.typ assets/dominik_cv.pdf --font-path _fonts \
   --input publications="$(ls _publications)"
 ```
 
+## Icons
+
+Icons are a subset of [Font Awesome Free](https://fontawesome.com/search?ic=free),
+generated into `_sass/_icons.scss`. To use a new icon:
+
+1. Add it to `ICONS` in `scripts/generate-icons.py`, e.g. `"rss": "solid/rss"`.
+2. Run `python3 scripts/generate-icons.py` and commit the regenerated stylesheet.
+3. Use it as `<i class="fas fa-rss" aria-hidden="true"></i>`.
+
+The build fails if a `fa-*` class is used without an icon.
+Do not edit `_sass/_icons.scss` by hand or remove its attribution comment,
+which the icons' license requires.
+
 ## Write
 
 ```
