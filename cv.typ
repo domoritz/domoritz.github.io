@@ -31,14 +31,7 @@
 #set page(
   paper: "us-letter",
   margin: (left: 4.2cm, rest: 2cm),
-  footer: context small(muted[
-    #if here().page() == 1 [
-      #datetime.today().display("[month repr:long] [year]").
-      Latest version at www.domoritz.de/cv.
-    ]
-    #h(1fr)
-    #counter(page).display("1 / 1", both: true)
-  ]),
+  footer: context align(right, small(muted(counter(page).display("1 / 1", both: true)))),
 )
 // The cost avoids a single word on the last line of a paragraph. It only has an effect with
 // optimized line breaks.
@@ -152,7 +145,12 @@
 
 #grid(
   columns: (1fr, auto),
-  cv.tagline,
+  // The link is here because a PDF/UA footer cannot contain links.
+  [
+    #cv.tagline \
+    #aside(muted[Last updated in #datetime.today().display("[month repr:long] [year]").
+      Latest version at #maybe-link("/cv")[www.domoritz.de/cv].])
+  ],
   grid(
     columns: 2,
     column-gutter: 0.6em,
