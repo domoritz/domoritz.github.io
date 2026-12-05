@@ -40,10 +40,8 @@
     #counter(page).display("1 / 1", both: true)
   ]),
 )
-#set text(font: "Inter", size: 10pt)
-// As on the website, strong text and headings are medium instead of bold.
-#set strong(delta: 100)
-#show heading: set text(fill: brand, weight: "medium")
+#set text(font: "TeX Gyre Heros", size: 10pt)
+#show heading: set text(fill: brand)
 #show heading: set block(above: 1.4em, below: 0.75em)
 
 // Typeset the straight quotes in the data as typographic quotes.
