@@ -12,10 +12,10 @@
 #let cv = data("cv")
 #let people = data("people")
 #let talks = data("talks")
-#let publications = sys.inputs.publications.split().sorted().rev().map(file => {
+#let publications = sys.inputs.publications.split().sorted().map(file => {
   let front-matter = read("_publications/" + file).split("---").at(1)
   yaml(bytes(front-matter))
-})
+}).sorted(key: pub => pub.date).rev()
 
 // Colors from _sass/_vars.scss. The yellow is darker so that it is legible on paper.
 #let brand = rgb("#b00")
@@ -50,10 +50,11 @@
 
 #let md = cmarker.render
 #let years(value) = str(value).replace("-", "–")
-#let month(date) = {
+#let parse-date(date) = {
   let (year, month, day) = date.split("-").map(int)
-  datetime(year: year, month: month, day: day).display("[month repr:short] [year]")
+  datetime(year: year, month: month, day: day)
 }
+#let month(date) = parse-date(date).display("[month repr:short] [year]")
 // Links to the URL if there is one. URLs of pages on this site are relative in the data.
 #let maybe-link(url, body) = {
   if url == none { return body }
@@ -109,7 +110,7 @@
         if pub.at("description", default: none) != none [#md(pub.description) ]
         pub.at("venue", default: none)
       })
-      [#if "venue" in pub [,] #pub.year.]
+      [#if "venue" in pub [,] #parse-date(pub.date).year().]
     },
     small(muted(
       links.pairs().filter(((_, url)) => url != none).map(((name, url)) => maybe-link(url, name)).join(h(1em)),
