@@ -37,10 +37,22 @@ which is excluded from the built site; the preview is displayed without a PDF li
 
 ## Icons
 
-Icons are a subset of Font Awesome, inlined into the stylesheet as CSS masks
-(`_sass/_icons.scss`) rather than loaded as webfonts. The markup is the usual
-`<i class="fas fa-link"></i>`. To use a new icon, add it to `ICONS` in
-`scripts/generate-icons.py` and run `python3 scripts/generate-icons.py`.
+Icons are a subset of [Font Awesome Free](https://fontawesome.com/search?ic=free),
+inlined into the stylesheet as CSS masks (`_sass/_icons.scss`, generated) rather
+than loaded as webfonts. The markup is the usual `<i class="fas fa-link"></i>`.
+
+To use a new icon:
+
+1. Add it to `ICONS` in `scripts/generate-icons.py`, e.g. `"rss": "solid/rss"`.
+2. Run `python3 scripts/generate-icons.py` and commit the regenerated stylesheet.
+3. Use it as `<i class="fas fa-rss" aria-hidden="true"></i>`.
+
+The build fails (`generate-icons.py --check`) if a `fa-*` class is used without
+an icon, so a forgotten step does not silently render an empty box.
+
+The icons are licensed under [CC BY 4.0](https://fontawesome.com/license/free);
+the required attribution is a comment in the compiled `styles.css`. Brand icons
+are trademarks of their owners.
 
 ## Write
 
