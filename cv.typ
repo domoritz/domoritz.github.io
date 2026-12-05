@@ -194,13 +194,16 @@
 
 = Publications
 
-#for kind in ("Conference", "Journal", "Book Chapter", "Demo", "Workshop", "Preprint", "Thesis") {
+#for kind in ("Conference", "Journal", "Book Chapter", "Demo", "Workshop", "Preprint", "Tech Report", "Thesis") {
   let pubs = publications.filter(pub => pub.at("type", default: (none,)).first() == kind)
+
+  // The key of a publication starts with the initials of its kind.
+  let initials = kind.split().map(word => word.first()).join()
 
   [== #kind]
 
   for (i, pub) in pubs.enumerate() {
-    publication(kind.first() + str(pubs.len() - i), pub)
+    publication(initials + str(pubs.len() - i), pub)
   }
 }
 
