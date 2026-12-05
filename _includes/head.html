@@ -13,9 +13,16 @@
 
   <link href="{{ '/styles.css' | relative_url }}" rel="stylesheet">
   {% comment %}
-  An inline script waits for the stylesheet above, so the body is not parsed and
-  styled before it loads. Without it, pages without scripts (the CV) run CSS
-  transitions from the unstyled state, e.g. nav links flash a blue underline.
+  Keeps nav links from flashing a blue underline while the page loads: the
+  browser can style links before the stylesheet arrives and then animate from
+  that state. The inline script also makes the parser wait for the stylesheet.
   {% endcomment %}
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("loading");
+    addEventListener("load", function() {
+      requestAnimationFrame(function() {
+        document.documentElement.classList.remove("loading");
+      });
+    });
+  </script>
 </head>

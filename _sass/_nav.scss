@@ -134,3 +134,8 @@ nav {
     }
   }
 }
+
+// Set by a script in head.html until the page has loaded.
+.loading nav a {
+  transition: none;
+}
