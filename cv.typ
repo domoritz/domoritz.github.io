@@ -194,7 +194,7 @@
 
 = Publications
 
-#for kind in ("Conference", "Journal", "Book Chapter", "Demo", "Workshop", "Thesis") {
+#for kind in ("Conference", "Journal", "Book Chapter", "Demo", "Workshop", "Preprint", "Thesis") {
   let pubs = publications.filter(pub => pub.at("type", default: (none,)).first() == kind)
 
   [== #kind]
