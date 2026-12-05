@@ -39,8 +39,7 @@ which is excluded from the built site; the preview is displayed without a PDF li
 
 `cv.html` and `cv.typ` (the PDF version) render the same data. When sections or
 fields of the CV change, update both. Text that only appears in the CV goes in
-`_data/cv.yml`. The PDF is set in Helvetica Neue, so build it on a Mac
-(`typst watch` rebuilds on changes):
+`_data/cv.yml`. Build the PDF on a Mac (`typst watch` rebuilds on changes):
 
 ```sh
 typst compile cv.typ assets/dominik_cv.pdf --input publications="$(ls _publications)"
