@@ -7,11 +7,39 @@ on:
     branches: [ master ]
 
 jobs:
+  cv:
+    runs-on: macos-latest
+    name: Build CV
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: '0.15'
+
+      - name: Build CV
+        run: |
+          typst fonts | grep -x "Helvetica Neue"
+          typst compile cv.typ assets/dominik_cv.pdf --input publications="$(ls _publications)"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cv
+          path: assets/dominik_cv.pdf
+          if-no-files-found: error
+
   deploy:
+    needs: cv
     runs-on: ubuntu-latest
     name: Deploy
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: cv
+          path: assets
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -23,16 +51,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '26'
-
-      - name: Setup Typst
-        uses: typst-community/setup-typst@v5
-        with:
-          typst-version: '0.15'
-
-      - name: Build CV
-        run: |
-          typst compile cv.typ assets/dominik_cv.pdf --font-path _fonts \
-            --input publications="$(ls _publications)"
 
       - name: Build site
         run: |
