@@ -2,7 +2,6 @@
 
 #cv {
   line-height: 1.5;
-  overflow: scroll;
 
   /* It's not good to hide links but looks better in a CV. */
   a {
@@ -41,6 +40,15 @@
   h2 a {
     font-size: 0.7em;
     color: $grey-color;
+  }
+
+  h1 small {
+    font-size: 0.5em;
+    font-weight: 500;
+
+    a {
+      color: $grey-color;
+    }
   }
 
   .live-link {
@@ -117,9 +125,11 @@
     color: $grey-color;
   }
 
+  /* Inline blocks so that lines break between awards and not after an icon. */
   .award {
+    display: inline-block;
+    margin-right: 1em;
     color: $yellow-color;
-    white-space: nowrap;
   }
 
   ul {
@@ -128,7 +138,6 @@
   }
 
   .container {
-    min-width: 480px;
     max-width: 800px;
   }
 
@@ -182,7 +191,6 @@
   /* Link back to homepage */
 
   .back {
-    min-width: 480px;  /* same as container */
     padding: 0.6rem 1rem;
     background-color: $grey-color-dark;
     color: #fff;
@@ -195,6 +203,64 @@
 
   .back a:hover {
     text-decoration: none;
+  }
+
+  /* Small screens have no room for the column with dates on the left. */
+  @include media-query($on-palm) {
+    .container > *, .pub > * {
+      margin-left: 0;
+    }
+
+    h1, h1>a:hover {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    .header-columns {
+      flex-direction: column;
+    }
+
+    .header-columns > div:last-child {
+      width: auto;
+    }
+
+    .right-align {
+      text-align: left;
+    }
+
+    /* The date moves to the right of the title and the location below it. */
+    .date-container {
+      flex-wrap: wrap;
+      align-items: baseline;
+
+      .date, time {
+        order: 1;
+        width: auto;
+        padding: 0 0 0 10px;
+        color: $grey-color;
+      }
+
+      .right {
+        order: 2;
+        flex-basis: 100%;
+        padding-left: 0;
+      }
+    }
+
+    /* Positions have no paragraph that separates them. */
+    .date-container + div:not(.patent):not(.date-container) {
+      margin-bottom: calc($spacing-unit / 2);
+    }
+
+    .ref-container {
+      width: auto;
+      margin-right: 0.4em;
+      color: $grey-color;
+    }
   }
 
   @media print {

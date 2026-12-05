@@ -21,6 +21,7 @@ collections:
 
 exclude:
   - scripts
+  - cv.typ
 
 # Jekyll skips dotfiles unless they are listed here
 include:

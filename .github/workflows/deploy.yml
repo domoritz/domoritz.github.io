@@ -24,6 +24,16 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: '0.15'
+
+      - name: Build CV
+        run: |
+          typst compile cv.typ assets/dominik_cv.pdf --font-path _fonts \
+            --input publications="$(ls _publications)"
+
       - name: Build site
         run: |
           python3 scripts/generate-icons.py --check
