@@ -23,19 +23,26 @@
 #let gold = text.with(fill: rgb("#ffc000").darken(25%))
 #let small = text.with(size: 0.8em)
 
-// Width of the column in the left page margin that holds dates.
-#let gutter = 2.5cm
+// The default space between the lines of a paragraph.
+#let leading = 0.65em
 
 #set document(title: "CV of Dominik Moritz", author: "Dominik Moritz")
+// The wide left margin holds the dates of the entries.
 #set page(
   paper: "us-letter",
-  margin: (left: 1.5cm + gutter, rest: 1.5cm),
-  numbering: "1 / 1",
+  margin: (left: 4.2cm, rest: 2cm),
+  footer: small(muted[
+    CV of Dominik Moritz, #datetime.today().display("[month repr:long] [year]").
+    Latest version at www.domoritz.de/cv.
+    #h(1fr)
+    #context counter(page).display("1 / 1", both: true)
+  ]),
 )
 #set text(font: "Inter", size: 10pt)
 // As on the website, strong text and headings are medium instead of bold.
 #set strong(delta: 100)
 #show heading: set text(fill: brand, weight: "medium")
+#show heading: set block(above: 1.4em, below: 0.75em)
 
 // Typeset the straight quotes in the data as typographic quotes.
 #show "'": smartquote(double: false)
@@ -58,21 +65,22 @@
   maybe-link(info.at("url", default: none), name)
 }
 
+// A small note beside a line of text. The zero-width space makes the line of the note as
+// tall as the line of text so that both share a baseline.
+#let aside(body) = [#sym.zws#small(body)]
+
 // Places a note such as a date in the left page margin, next to the content that follows.
-#let margin-note(body) = place(
-  dx: -gutter,
-  box(width: gutter - 1em, align(right, small(body))),
-)
+#let margin-note(body) = place(right, dx: -100% - 1em, aside(body))
 
 // A title with notes in the left margin and on the right, followed by lines of details.
 // Details that are `none` are skipped.
-#let entry(margin: none, note: none, title, ..details) = block(breakable: false, {
+#let entry(margin: none, side: none, title, ..details) = block(breakable: false, {
   margin-note(margin)
   grid(
     columns: (1fr, auto),
     column-gutter: 1em,
-    row-gutter: 0.65em, // the default line spacing
-    title, small(muted(note)),
+    row-gutter: leading,
+    title, aside(muted(side)),
     ..details.pos().filter(detail => detail != none).map(grid.cell.with(colspan: 2)),
   )
 })
@@ -110,18 +118,21 @@
   )
 }
 
-#title[Dominik Moritz]
-
-#small(muted[
-  Last updated in #datetime.today().display("[month repr:long] [year]").
-  Get the latest version at #link(site.url + "/cv")[www.domoritz.de/cv].
-])
-
 #grid(
   columns: (1fr, auto),
-  align: (left, right),
-  cv.tagline,
-  cv.contact.map(contact => [#muted(contact.name) #link(contact.url, contact.text)]).join(linebreak()),
+  align: horizon,
+  [
+    #title[Dominik Moritz]
+
+    #cv.tagline
+  ],
+  grid(
+    columns: 2,
+    column-gutter: 0.6em,
+    row-gutter: leading,
+    align: (right, left),
+    ..cv.contact.map(contact => (muted(contact.name), link(contact.url, contact.text))).flatten(),
+  ),
 )
 
 = Research Area
@@ -133,7 +144,7 @@
 #for position in data("positions").filter(position => "hidden" not in position) {
   entry(
     margin: years(position.years),
-    note: position.location,
+    side: position.location,
     strong(position.company),
     [#position.title#if "short_desc" in position [, #md(position.short_desc)]],
   )
@@ -144,7 +155,7 @@
 #for education in data("education") {
   entry(
     margin: years(education.years),
-    note: education.location,
+    side: education.location,
     strong[#education.degree, #education.university],
     ..education.description.map(md),
   )
@@ -155,7 +166,7 @@
 #for award in data("awards") {
   entry(
     margin: years(award.years),
-    note: award.at("sponsor", default: none),
+    side: award.at("sponsor", default: none),
     strong(award.name),
     muted(award.description),
   )
@@ -190,7 +201,7 @@
   if "names" in mentee {
     entry(
       margin: years(mentee.year),
-      note: mentee.location,
+      side: mentee.location,
       strong(mentee.relation),
       note,
       mentee.names.map(person).join(", "),
@@ -198,7 +209,7 @@
   } else {
     entry(
       margin: years(mentee.year),
-      note: mentee.location,
+      side: mentee.location,
       strong(person(mentee.name)),
       [#mentee.relation. #note],
     )
@@ -207,14 +218,15 @@
 
 = Talks
 
+// Unlike entries, the talks with the same title can break across pages.
 #for title in talks.map(talk => talk.title).dedup() {
-  entry(
-    strong(title),
-    ..talks.filter(talk => talk.title == title).sorted(key: talk => talk.date).rev().map(talk => {
-      margin-note(month(talk.date))
-      [#talk.location#if "city" in talk [, #small(muted(talk.city))]]
-    }),
-  )
+  block(sticky: true, above: 1.2em, below: leading, strong(title))
+  for talk in talks.filter(talk => talk.title == title).sorted(key: talk => talk.date).rev() {
+    block(spacing: leading)[
+      #margin-note(month(talk.date))
+      #talk.location#if "city" in talk [, #muted(talk.city)]
+    ]
+  }
 }
 
 = Teaching
@@ -222,7 +234,7 @@
 #for course in data("teaching") {
   entry(
     margin: years(course.year),
-    note: course.at("location", default: none),
+    side: course.at("location", default: none),
     strong(course.title),
     if "students" in course [
       #course.at("role", default: none)#if "professor" in course [ for #person(course.professor)],
