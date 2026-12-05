@@ -26,6 +26,22 @@ For a supplied cover image without a public PDF, set `preview_image` to its
 repository-relative path. Keep these originals in `scripts/paper-preview-sources/`,
 which is excluded from the built site; the preview is displayed without a PDF link.
 
+## CV
+
+The CV has an HTML version (`cv.html`) and a PDF version (`cv.typ`, built with
+[Typst](https://typst.app)). Both render the same data from `_data` and
+`_publications`; text that only appears in the CV is in `_data/cv.yml`.
+The deploy workflow builds the PDF on every commit. To build it locally:
+
+```sh
+typst compile cv.typ assets/dominik_cv.pdf --font-path _fonts \
+  --input publications="$(ls _publications)"
+```
+
+Use `typst watch` instead of `typst compile` to rebuild on changes.
+The PDF is not checked in. When sections or fields of the CV change, update both
+`cv.html` and `cv.typ`.
+
 ## Write
 
 ```

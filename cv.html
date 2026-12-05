@@ -13,16 +13,15 @@ title: CV
 <div class="header-columns">
   <div>
     <p>
-      Professor at CMU HCII and Research Manager at Apple.<br/>
+      {{ site.data.cv.tagline }}<br/>
     </p>
   </div>
   <div>
     <ul class="right-align">
-      <li><i class="fa-solid fa-globe muted"></i> <a href="{{ absolute_url }}/">https://www.domoritz.de</a></li>
-      <li><i class="fa-solid fa-envelope muted"></i> <a href="mailto:domoritz@cmu.edu">domoritz@cmu.edu</a></li>
-      <li><i class="fa-brands fa-bluesky muted"></i> <a href="https://bsky.app/profile/domoritz.de">@domoritz.de</a></li>
-      <li><i class="fa-brands fa-twitter muted"></i> <a href="https://twitter.com/domoritz">@domoritz</a></li>
-      <li><i class="fa-brands fa-mastodon muted"></i> <a href="https://vis.social/@dom">@dom@vis.social</a></li>
+      {% for contact in site.data.cv.contact %}
+        <li><i class="{{ contact.icon }} muted"></i> <a href="{{ contact.url }}">{{ contact.text }}</a></li>
+      {% endfor %}
+      <li class="no-print"><i class="fa-solid fa-file-pdf muted"></i> <a href="{{ '/assets/dominik_cv.pdf' | relative_url }}">PDF version</a></li>
     </ul>
   </div>
 </div>
@@ -30,9 +29,7 @@ title: CV
 
 <h2>Research Area</h2>
 
-<p>
-To enhance people's ability to understand and communicate large and complex data, I develop methods that richly integrate the capabilities of both people and machines. I combine methods from <strong>visualization</strong>, <strong>data management</strong>, <strong>programming languages</strong>, and <strong>human-computer interaction</strong> to enable effective methods for data analysis and communication. My systems have won awards at premier academic venues, and are used by journalists, data enthusiasts, developers, educators, and the data science community.
-</p>
+{{ site.data.cv.research_area | markdownify }}
 
 
 <h2>Positions</h2>
@@ -249,13 +246,7 @@ To enhance people's ability to understand and communicate large and complex data
 
 <h2>Service</h2>
 
-<p>
-  Reviewer for ACM CHI, IEEE VIS, TVCG, EuroVis, PacificVis, Computers & Graphics, HILDA, and DSIA. Panelist for National Science Foundation.
-  Program committee for <a href="http://hilda.io/2018/">HILDA 2018</a>, <a href="http://hilda.io/2019/">HILDA 2019</a>, and <a href="http://hilda.io/2020/">HILDA 2020</a>, and program chair for <a href="https://hilda.io/2022/">HILDA 2022</a> and <a href="https://hilda.io/2023/">HILDA 2023</a> at SIGMOD.
-  Organizer of <a href="https://www.interactive-analysis.org/year/2018/">DSIA 2018</a>, <a href="https://www.interactive-analysis.org/">DSIA 2019</a>, <a href="https://accessviz.github.io">AccessViz 2024</a>, and <a href="https://accessviz.github.io">AccessViz 2025</a> at VIS, and advisor for <a href="https://accessviz.github.io">AccessViz 2026</a>.
-  Session chair at CHI 2019, VIS 2019, VIS 2020, VIS 2021, VIS 2023. Program committee at VIS 2020 and 2021. Organizing committee for VIS 2022 until VIS 2026 (accessibility, sponsorship, and hybrid chair). Publications chair of the <a href="https://tc.computer.org/vgtc/">IEEE VGTC</a> executive committee from 2026 on. Accessibility chair of the <a href="https://www.journalovi.org/">Journal of Visualization and Interaction (JOVI)</a> from 2022 on. Steering committee of the <a href="https://ne-agents-day.github.io/">North East AI Agents Day 2026</a>.
-  Member of the <a href="https://frictionlessdata.io/">Frictionless Data</a> working group that aims to submit a specification to the <a href="https://www.ietf.org/">IETF</a>. Steering committee chair for the Vega Organization from 2023 on.
-</p>
+{{ site.data.cv.service | markdownify }}
 
 
 <!-- <h2>Relevant Coursework</h2>

@@ -1,0 +1,237 @@
+// PDF version of the CV. It renders the same data as the HTML version in cv.html.
+//
+// Typst cannot list directories, so the build passes the files in _publications:
+//
+//   typst compile cv.typ assets/dominik_cv.pdf --font-path _fonts \
+//     --input publications="$(ls _publications)"
+
+#import "@preview/cmarker:0.1.10"
+
+#let site = yaml("_config.yml")
+#let data(name) = yaml("_data/" + name + ".yml")
+#let cv = data("cv")
+#let people = data("people")
+#let talks = data("talks")
+#let publications = sys.inputs.publications.split().sorted().rev().map(file => {
+  let front-matter = read("_publications/" + file).split("---").at(1)
+  yaml(bytes(front-matter))
+})
+
+// Colors from _sass/_vars.scss. The yellow is darker so that it is legible on paper.
+#let brand = rgb("#b00")
+#let muted = text.with(fill: rgb("#6b6b6b"))
+#let gold = text.with(fill: rgb("#ffc000").darken(25%))
+#let small = text.with(size: 0.8em)
+
+// Width of the column in the left page margin that holds dates.
+#let gutter = 2.5cm
+
+#set document(title: "CV of Dominik Moritz", author: "Dominik Moritz")
+#set page(
+  paper: "us-letter",
+  margin: (left: 1.5cm + gutter, rest: 1.5cm),
+  numbering: "1 / 1",
+)
+#set text(font: "Inter", size: 10pt)
+// As on the website, strong text and headings are medium instead of bold.
+#set strong(delta: 100)
+#show heading: set text(fill: brand, weight: "medium")
+
+// Typeset the straight quotes in the data as typographic quotes.
+#show "'": smartquote(double: false)
+#show "\"": smartquote()
+
+#let md = cmarker.render
+#let years(value) = str(value).replace("-", "–")
+#let month(date) = {
+  let (year, month, day) = date.split("-").map(int)
+  datetime(year: year, month: month, day: day).display("[month repr:short] [year]")
+}
+// Links to the URL if there is one. URLs of pages on this site are relative in the data.
+#let maybe-link(url, body) = {
+  if url == none { return body }
+  link(if url.starts-with("/") { site.url + url } else { url }, body)
+}
+#let person(name) = {
+  let info = people.at(name, default: (:))
+  let name = if info.at("me", default: false) { strong(name) } else { name }
+  maybe-link(info.at("url", default: none), name)
+}
+
+// Places a note such as a date in the left page margin, next to the content that follows.
+#let margin-note(body) = place(
+  dx: -gutter,
+  box(width: gutter - 1em, align(right, small(body))),
+)
+
+// A title with notes in the left margin and on the right, followed by lines of details.
+// Details that are `none` are skipped.
+#let entry(margin: none, note: none, title, ..details) = block(breakable: false, {
+  margin-note(margin)
+  grid(
+    columns: (1fr, auto),
+    column-gutter: 1em,
+    row-gutter: 0.65em, // the default line spacing
+    title, small(muted(note)),
+    ..details.pos().filter(detail => detail != none).map(grid.cell.with(colspan: 2)),
+  )
+})
+
+#let publication(key, pub) = {
+  let arxiv = pub.at("arxiv", default: none)
+  let pdf = pub.at("pdf", default: if arxiv != none { "https://arxiv.org/pdf/" + arxiv + ".pdf" })
+  let links = (
+    PDF: pdf,
+    Project: pub.at("link", default: none),
+    Article: pub.at("blog", default: none),
+    Video: pub.at("video", default: none),
+    Bibtex: if "doi" in pub {
+      "https://www.doi2bib.org/bib/" + pub.doi
+    } else if arxiv != none {
+      "https://arxiv2bibtex.org/?q=" + arxiv
+    },
+  )
+
+  entry(
+    margin: key,
+    strong(maybe-link(pdf, pub.title)),
+    {
+      [#pub.authors.map(person).join(", "). ]
+      emph({
+        if pub.at("description", default: none) != none [#md(pub.description) ]
+        pub.at("venue", default: none)
+      })
+      [#if "venue" in pub [,] #pub.year.]
+    },
+    small(muted(
+      links.pairs().filter(((_, url)) => url != none).map(((name, url)) => maybe-link(url, name)).join(h(1em)),
+    )),
+    ..pub.at("awards", default: ()).map(award => strong(gold(award))),
+  )
+}
+
+#title[Dominik Moritz]
+
+#small(muted[
+  Last updated in #datetime.today().display("[month repr:long] [year]").
+  Get the latest version at #link(site.url + "/cv")[www.domoritz.de/cv].
+])
+
+#grid(
+  columns: (1fr, auto),
+  align: (left, right),
+  cv.tagline,
+  cv.contact.map(contact => [#muted(contact.name) #link(contact.url, contact.text)]).join(linebreak()),
+)
+
+= Research Area
+
+#md(cv.research_area)
+
+= Positions
+
+#for position in data("positions").filter(position => "hidden" not in position) {
+  entry(
+    margin: years(position.years),
+    note: position.location,
+    strong(position.company),
+    [#position.title#if "short_desc" in position [, #md(position.short_desc)]],
+  )
+}
+
+= Education
+
+#for education in data("education") {
+  entry(
+    margin: years(education.years),
+    note: education.location,
+    strong[#education.degree, #education.university],
+    ..education.description.map(md),
+  )
+}
+
+= Notable Awards
+
+#for award in data("awards") {
+  entry(
+    margin: years(award.years),
+    note: award.at("sponsor", default: none),
+    strong(award.name),
+    muted(award.description),
+  )
+}
+
+= Publications
+
+#for kind in ("Conference", "Journal", "Book Chapter", "Demo", "Workshop", "Thesis") {
+  let pubs = publications.filter(pub => pub.at("type", default: (none,)).first() == kind)
+
+  [== #kind]
+
+  for (i, pub) in pubs.enumerate() {
+    publication(kind.first() + str(pubs.len() - i), pub)
+  }
+}
+
+= Patents
+
+#for patent in data("patents") {
+  entry(
+    margin: month(patent.date),
+    strong(link(patent.url, patent.title)),
+    patent.authors.map(person).join(", "),
+  )
+}
+
+= Student Mentoring
+
+#for mentee in data("mentoring").filter(mentee => "hidden" not in mentee) {
+  let note = if "note" in mentee { muted(mentee.note) }
+  if "names" in mentee {
+    entry(
+      margin: years(mentee.year),
+      note: mentee.location,
+      strong(mentee.relation),
+      note,
+      mentee.names.map(person).join(", "),
+    )
+  } else {
+    entry(
+      margin: years(mentee.year),
+      note: mentee.location,
+      strong(person(mentee.name)),
+      [#mentee.relation. #note],
+    )
+  }
+}
+
+= Talks
+
+#for title in talks.map(talk => talk.title).dedup() {
+  entry(
+    strong(title),
+    ..talks.filter(talk => talk.title == title).sorted(key: talk => talk.date).rev().map(talk => {
+      margin-note(month(talk.date))
+      [#talk.location#if "city" in talk [, #small(muted(talk.city))]]
+    }),
+  )
+}
+
+= Teaching
+
+#for course in data("teaching") {
+  entry(
+    margin: years(course.year),
+    note: course.at("location", default: none),
+    strong(course.title),
+    if "students" in course [
+      #course.at("role", default: none)#if "professor" in course [ for #person(course.professor)],
+      #course.students
+    ],
+    if "description" in course { muted(md(course.description)) },
+  )
+}
+
+= Service
+
+#md(cv.service)
