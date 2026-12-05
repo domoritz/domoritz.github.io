@@ -1,6 +1,7 @@
+{% assign pub_year = pub.date | date: "%Y" %}
 {% capture anchor %}{% if pub.id %}{{ pub.id }}{% else %}{{ (pub.title | slugify) }}{% endif %}{% endcapture %}
 
-{% capture pub_json %}{"title":{{ pub.title | jsonify }},"year":{{ pub.year | jsonify }}{% if pub.authors %},"authors":{{ pub.authors | jsonify }}{% endif %}{% if pub.awards %},"awards":{{ pub.awards | jsonify }}{% endif %}{% if pub.tags %},"tags":{{ pub.tags | jsonify }}{% endif %}{% if pub.type %},"type":{{ pub.type | jsonify }}{% endif %}{% if pub.venue_tags %},"venue_tags":{{ pub.venue_tags | jsonify }}{% endif %}{% if pub.highlight %},"highlight":{{ pub.highlight | jsonify }}{% endif %},"content":{{ pub.content | strip_html | normalize_whitespace | jsonify }}}{% endcapture %}
+{% capture pub_json %}{"title":{{ pub.title | jsonify }},"year":{{ pub_year | plus: 0 | jsonify }}{% if pub.authors %},"authors":{{ pub.authors | jsonify }}{% endif %}{% if pub.awards %},"awards":{{ pub.awards | jsonify }}{% endif %}{% if pub.tags %},"tags":{{ pub.tags | jsonify }}{% endif %}{% if pub.type %},"type":{{ pub.type | jsonify }}{% endif %}{% if pub.venue_tags %},"venue_tags":{{ pub.venue_tags | jsonify }}{% endif %}{% if pub.highlight %},"highlight":{{ pub.highlight | jsonify }}{% endif %},"content":{{ pub.content | strip_html | normalize_whitespace | jsonify }}}{% endcapture %}
 <div class="publication" data-pub='{{ pub_json | escape }}'>
   {% assign pdf_url = pub.pdf %}
   {% if pdf_url == nil and pub.arxiv %}{% capture pdf_url %}https://arxiv.org/pdf/{{ pub.arxiv }}{% endcapture %}{% endif %}
@@ -27,7 +28,7 @@
         --> in {{ pub.venue_location }}<!--
       {% endif %}
       -->{% if pub.venue_url %}</a>{% endif %}
-      <time datetime="{{ pub.year }}">{{ pub.year }}</time>
+      <time datetime="{{ pub.date | date: "%Y-%m-%d" }}">{{ pub_year }}</time>
     </div>
   {% endif %}
 
@@ -71,7 +72,8 @@
         <i class="fab fa-html5" aria-hidden="true"></i> HTML
       </a>
     {% elsif pub.arxiv %}
-      {% if pub.year >= 2024 %}
+      {% assign pub_year_num = pub_year | plus: 0 %}
+      {% if pub_year_num >= 2024 %}
       <a href="https://arxiv.org/html/{{ pub.arxiv | cgi_escape }}v1">
       {% else %}
       <a href="https://ar5iv.org/html/{{ pub.arxiv | cgi_escape }}">
