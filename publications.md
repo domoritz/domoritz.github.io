@@ -11,10 +11,6 @@ class: pubs
 {% assign sorted_pubs = site.publications | sort: "date" | reverse %}
 {% assign pubyears = sorted_pubs | group_by_exp: "pub", "pub.date | date: '%Y'" %}
 
-{% comment %}
-Facet data for the filters, in the same order as the publications below.
-Abstracts are only needed for search and are loaded on demand from abstracts.json.
-{% endcomment %}
 {% capture pub_data %}[{% for year in pubyears %}{% for pub in year.items %}{"id":{{ pub.slug | jsonify }},"year":{{ year.name | plus: 0 }}{% if pub.authors %},"authors":{{ pub.authors | jsonify }}{% endif %}{% if pub.awards %},"awards":{{ pub.awards | jsonify }}{% endif %}{% if pub.tags %},"tags":{{ pub.tags | jsonify }}{% endif %}{% if pub.type %},"type":{{ pub.type | jsonify }}{% endif %}{% if pub.venue_tags %},"venue_tags":{{ pub.venue_tags | jsonify }}{% endif %}{% if pub.highlight %},"highlight":true{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endcapture %}
 <script type="application/json" id="pub-data">{{ pub_data | replace: "</", "<\/" }}</script>
 
@@ -55,10 +51,6 @@ Abstracts are only needed for search and are loaded on demand from abstracts.jso
   <i class="fas fa-times-circle" aria-hidden="true"></i> Clear all filters. <span id="count_hidden">X</span> of <span id="count_total">X</span> publications are hidden by the filters.
 </p>
 
-{% comment %}
-The filter script runs before the list is parsed so that the facets are in
-place before the first paint and do not shift the list down.
-{% endcomment %}
 <script>
   {% include pubfilter.js %}
 </script>

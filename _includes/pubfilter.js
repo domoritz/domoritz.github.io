@@ -20,8 +20,9 @@
   var highlightElem = document.getElementById("highlight");
   var ftSearch = document.getElementById("ft-search");
 
-  // The publications are below this script, so they are only available once
-  // the document has been parsed.
+  // This script must stay above the publications so that the facets render
+  // before the list is painted. The publications are therefore only available
+  // once the document has been parsed.
   var pubElems = null;
   var yearElems = null;
 
