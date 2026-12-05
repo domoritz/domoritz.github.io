@@ -3,26 +3,20 @@
 
 tagline: Professor at CMU HCII and Research Manager at Apple.
 
-# The HTML version shows the icon, the PDF version the name.
 contact:
-  - name: Web
-    icon: fa-solid fa-globe
+  - icon: fa-globe
     text: https://www.domoritz.de
     url: https://www.domoritz.de/
-  - name: Email
-    icon: fa-solid fa-envelope
+  - icon: fa-envelope
     text: domoritz@cmu.edu
     url: mailto:domoritz@cmu.edu
-  - name: Bluesky
-    icon: fa-brands fa-bluesky
+  - icon: fa-bluesky
     text: "@domoritz.de"
     url: https://bsky.app/profile/domoritz.de
-  - name: Twitter
-    icon: fa-brands fa-twitter
+  - icon: fa-twitter
     text: "@domoritz"
     url: https://twitter.com/domoritz
-  - name: Mastodon
-    icon: fa-brands fa-mastodon
+  - icon: fa-mastodon
     text: "@dom@vis.social"
     url: https://vis.social/@dom
 

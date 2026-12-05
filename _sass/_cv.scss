@@ -42,6 +42,15 @@
     color: $grey-color;
   }
 
+  h1 small {
+    font-size: 0.5em;
+    font-weight: 500;
+
+    a {
+      color: $grey-color;
+    }
+  }
+
   .live-link {
     margin-bottom: 1rem;
     display: none;

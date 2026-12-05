@@ -6,7 +6,7 @@ title: CV
 
 <section class="container">
 
-<h1><a href="{{ absolute_url }}/">Dominik Moritz</a></h1>
+<h1><a href="{{ absolute_url }}/">Dominik Moritz</a> <small class="no-print"><a href="{{ '/assets/dominik_cv.pdf' | relative_url }}">[PDF Version]</a></small></h1>
 
 <small class="live-link">Last updated in <time datetime="{{ site.time | date: '%Y-%m' }}">{{ site.time | date: '%B %Y'}}</time>. Get the latest version at <a href="{{ '/cv' | absolute_url }}">www.domoritz.de/cv</a>.</small>
 
@@ -14,13 +14,12 @@ title: CV
   <div>
     <p>
       {{ site.data.cv.tagline }}<br/>
-      <span class="no-print"><i class="far fa-file-pdf muted" aria-hidden="true"></i> <a href="{{ '/assets/dominik_cv.pdf' | relative_url }}">PDF version</a></span>
     </p>
   </div>
   <div>
     <ul class="right-align">
       {% for contact in site.data.cv.contact %}
-        <li><i class="{{ contact.icon }} muted"></i> <a href="{{ contact.url }}">{{ contact.text }}</a></li>
+        <li><i class="fas {{ contact.icon }} muted" aria-hidden="true"></i> <a href="{{ contact.url }}">{{ contact.text }}</a></li>
       {% endfor %}
     </ul>
   </div>

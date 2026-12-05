@@ -19,7 +19,8 @@
 
 // Colors from _sass/_vars.scss. The yellow is darker so that it is legible on paper.
 #let brand = rgb("#b00")
-#let muted = text.with(fill: rgb("#6b6b6b"))
+#let grey = rgb("#6b6b6b")
+#let muted = text.with(fill: grey)
 #let gold = text.with(fill: rgb("#ffc000").darken(25%))
 #let small = text.with(size: 0.8em)
 
@@ -61,6 +62,17 @@
 #let maybe-link(url, body) = {
   if url == none { return body }
   link(if url.starts-with("/") { site.url + url } else { url }, body)
+}
+// An icon of the website. The generated stylesheet has them as URL-encoded SVGs.
+#let icon(class) = {
+  let svg = read("_sass/_icons.scss")
+    .match(regex("\\." + class + " \\{\\s+--icon: url\\(\"data:image/svg\\+xml,(.+?)\"\\)"))
+    .captures
+    .first()
+    .replace("%3C", "<")
+    .replace("%3E", ">")
+    .replace("<svg", "<svg fill='" + grey.to-hex() + "'")
+  pdf.artifact(box(height: 0.85em, baseline: 0.12em, image(bytes(svg))))
 }
 #let person(name) = {
   let info = people.at(name, default: (:))
@@ -130,8 +142,8 @@
     columns: 2,
     column-gutter: 0.6em,
     row-gutter: leading,
-    align: (right, left),
-    ..cv.contact.map(contact => (muted(contact.name), link(contact.url, contact.text))).flatten(),
+    align: (center, left),
+    ..cv.contact.map(contact => (icon(contact.icon), link(contact.url, contact.text))).flatten(),
   ),
 )
 
