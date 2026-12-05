@@ -20,31 +20,31 @@ nav {
 
   a {
     color: #333;
-    padding: 12px 0.3em 0 0.3em;
+    padding: 12px 0.3em 1px 0.3em;
     margin: 0 0.3em;
     display: inline-block;
     text-decoration: none;
     font-weight: bold;
 
     opacity: 0.75;
-    border-bottom: 1px solid transparent;
 
-    transition: opacity 0.25s ease-in-out, border 0.25s ease-in-out;
+    // Not a border: that can flash blue while the page loads.
+    box-shadow: inset 0 -1px 0 transparent;
+
+    transition: opacity 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
 
     &:last-child {
       padding-right: 0;
     }
     &[aria-current] {
-      border-bottom-color: #333;
+      box-shadow: inset 0 -1px 0 #333;
       opacity: 1;
     }
     &:hover {
       text-decoration: none;
 
       opacity: 1;
-      border-bottom-color: #333;
-
-      transition: opacity 0.25s ease-in-out, border 0.25s ease-in-out;
+      box-shadow: inset 0 -1px 0 #333;
     }
   }
 
@@ -62,7 +62,7 @@ nav {
     margin-right: $spacing-unit;
     flex: 0 0 auto;
     font-size: 1.5em;
-    border: none;
+    box-shadow: none;
 
     color: #333;
     opacity: 1;
@@ -78,7 +78,7 @@ nav {
     line-height: 42px;
 
     a {
-      padding: 0 9px;
+      padding: 0 9px 1px;
 
       &:nth-child(2) {
         margin-left: -8px;
@@ -122,12 +122,12 @@ nav {
       margin: 0;
 
       &:hover {
-        border-color: transparent;
+        box-shadow: none;
         background: color.adjust($brand-color, $lightness: 55%);
       }
 
       &[aria-current] {
-        border-color: transparent;
+        box-shadow: none;
         background: color.adjust($brand-color, $lightness: 50%);
         border-radius: 3px;
       }

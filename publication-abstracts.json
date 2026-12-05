@@ -2,5 +2,4 @@
 permalink: /publications/abstracts.json
 sitemap: false
 ---
-{% comment %}Abstracts for the full-text search on the publications page, keyed by slug.{% endcomment %}
 {% capture abstracts %}{% for pub in site.publications %}{{ pub.slug | jsonify }}:{{ pub.content | strip_html | normalize_whitespace | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}{ {{- abstracts -}} }
