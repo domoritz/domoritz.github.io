@@ -12,4 +12,10 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 
   <link href="{{ '/styles.css' | relative_url }}" rel="stylesheet">
+  {% comment %}
+  An inline script waits for the stylesheet above, so the body is not parsed and
+  styled before it loads. Without it, pages without scripts (the CV) run CSS
+  transitions from the unstyled state, e.g. nav links flash a blue underline.
+  {% endcomment %}
+  <script>document.documentElement.classList.add("js");</script>
 </head>
