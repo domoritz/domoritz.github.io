@@ -29,9 +29,13 @@ jobs:
           python3 scripts/generate-icons.py --check
           bundle install
           bundle exec jekyll build
-          npx @divriots/jampack _site
 
-      # Pull requests only build the site. Deploying them would replace production.
+      # Pull requests only build the site. Optimizing it is slow and deploying it would
+      # replace production.
+      - name: Optimize site
+        if: github.event_name == 'push'
+        run: npx @divriots/jampack _site
+
       - name: Deploy to Cloudflare Workers
         if: github.event_name == 'push'
         uses: cloudflare/wrangler-action@v4
