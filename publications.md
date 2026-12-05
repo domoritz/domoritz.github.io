@@ -45,13 +45,12 @@ class: pubs
   <i class="fas fa-times-circle" aria-hidden="true"></i> Clear all filters. <span id="count_hidden">X</span> of <span id="count_total">X</span> publications are hidden by the filters.
 </p>
 
-{% assign pubyears = site.publications | group_by:"year"  %}
-{% assign sorted_pubyears = pubyears | reverse %}
-{% for year in sorted_pubyears %}
+{% assign sorted_pubs = site.publications | sort: "date" | reverse %}
+{% assign pubyears = sorted_pubs | group_by_exp: "pub", "pub.date | date: '%Y'" %}
+{% for year in pubyears %}
 ## {{ year.name }}
 {:#y{{ year.name }} .year}
-{% assign year_pubs = year.items | sort: "date" | reverse %}
-{% for pub in year_pubs %}
+{% for pub in year.items %}
   {% include publication.html pub=pub %}
 {% endfor %}
 {% endfor %}

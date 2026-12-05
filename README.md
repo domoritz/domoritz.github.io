@@ -2,10 +2,11 @@
 
 ## Publications
 
-Each file in `_publications` needs a `year` and a `date` (`YYYY-MM-DD`) in its front matter.
-Papers are grouped by `year` and sorted newest first by `date` within each year.
-Use the date the paper was first published: the DOI publication date if it
-falls in that year, otherwise the arXiv v1 date. If neither applies, use the venue date.
+Each file in `_publications` needs a `date` (`YYYY-MM-DD`) in its front matter.
+Papers are grouped by the year of `date` and sorted newest first.
+Use the date the paper was first published: the DOI publication date, otherwise
+the arXiv v1 date, otherwise the venue date. The year should match the
+venue year (e.g., the conference year), so prefer a date from that year.
 
 ## Paper previews
 
