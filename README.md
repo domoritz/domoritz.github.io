@@ -35,6 +35,17 @@ For a supplied cover image without a public PDF, set `preview_image` to its
 repository-relative path. Keep these originals in `scripts/paper-preview-sources/`,
 which is excluded from the built site; the preview is displayed without a PDF link.
 
+## CV
+
+`cv.html` and `cv.typ` (the PDF version) render the same data. When sections or
+fields of the CV change, update both. Text that only appears in the CV goes in
+`_data/cv.yml`. To build the PDF locally (`typst watch` rebuilds on changes):
+
+```sh
+typst compile cv.typ assets/dominik_cv.pdf --font-path _fonts \
+  --input publications="$(ls _publications)"
+```
+
 ## Icons
 
 Icons are a subset of [Font Awesome Free](https://fontawesome.com/search?ic=free),

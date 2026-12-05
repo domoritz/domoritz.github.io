@@ -1,0 +1,31 @@
+# Text shared by the HTML (cv.html) and PDF (cv.typ) versions of the CV.
+# The research area and service are Markdown.
+
+tagline: Professor at CMU HCII and Research Manager at Apple.
+
+contact:
+  - icon: fa-globe
+    text: https://www.domoritz.de
+    url: https://www.domoritz.de/
+  - icon: fa-envelope
+    text: domoritz@cmu.edu
+    url: mailto:domoritz@cmu.edu
+  - icon: fa-bluesky
+    text: "@domoritz.de"
+    url: https://bsky.app/profile/domoritz.de
+  - icon: fa-twitter
+    text: "@domoritz"
+    url: https://twitter.com/domoritz
+  - icon: fa-mastodon
+    text: "@dom@vis.social"
+    url: https://vis.social/@dom
+
+research_area: >-
+  To enhance people's ability to understand and communicate large and complex data, I develop methods that richly integrate the capabilities of both people and machines. I combine methods from **visualization**, **data management**, **programming languages**, and **human-computer interaction** to enable effective methods for data analysis and communication. My systems have won awards at premier academic venues, and are used by journalists, data enthusiasts, developers, educators, and the data science community.
+
+service: >-
+  Reviewer for ACM CHI, IEEE VIS, TVCG, EuroVis, PacificVis, Computers & Graphics, HILDA, and DSIA. Panelist for National Science Foundation.
+  Program committee for [HILDA 2018](http://hilda.io/2018/), [HILDA 2019](http://hilda.io/2019/), and [HILDA 2020](http://hilda.io/2020/), and program chair for [HILDA 2022](https://hilda.io/2022/) and [HILDA 2023](https://hilda.io/2023/) at SIGMOD.
+  Organizer of [DSIA 2018](https://www.interactive-analysis.org/year/2018/), [DSIA 2019](https://www.interactive-analysis.org/), [AccessViz 2024](https://accessviz.github.io), and [AccessViz 2025](https://accessviz.github.io) at VIS, and advisor for [AccessViz 2026](https://accessviz.github.io).
+  Session chair at CHI 2019, VIS 2019, VIS 2020, VIS 2021, VIS 2023. Program committee at VIS 2020 and 2021. Organizing committee for VIS 2022 until VIS 2026 (accessibility, sponsorship, and hybrid chair). Publications chair of the [IEEE VGTC](https://tc.computer.org/vgtc/) executive committee from 2026 on. Accessibility chair of the [Journal of Visualization and Interaction (JOVI)](https://www.journalovi.org/) from 2022 on. Steering committee of the [North East AI Agents Day 2026](https://ne-agents-day.github.io/).
+  Member of the [Frictionless Data](https://frictionlessdata.io/) working group that aims to submit a specification to the [IETF](https://www.ietf.org/). Steering committee chair for the Vega Organization from 2023 on.
