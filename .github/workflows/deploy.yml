@@ -26,6 +26,7 @@ jobs:
 
       - name: Build site
         run: |
+          python3 scripts/generate-icons.py --check
           bundle install
           bundle exec jekyll build
           npx @divriots/jampack _site

@@ -1,5 +1,42 @@
 @use "_vars" as *;
 
+// Shared by the projects page and the featured projects on the home page.
+.project .preview-image {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-top: 60%;
+  border: 1px solid #f1f1f1;
+
+  // An <img> rather than a background image so it can be lazy-loaded.
+  // Panning object-position replicates the background-position effect.
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    transition: object-position 1.5s;
+  }
+
+  &:hover img {
+    object-position: bottom right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+
+    &:hover img {
+      object-position: top left;
+    }
+  }
+}
+
 .projects {
   .lead {
     font-size: 1.2em;
@@ -41,24 +78,6 @@
         font-size: 0.85em;
         margin: 0.7em 0;
         line-height: 1.2;
-      }
-
-      .preview-image {
-        display: block;
-        width: 100%;
-        height: 0;
-        padding-top: 60%;
-        border: 1px solid #f1f1f1;
-
-        background-size: cover;
-        background-position: top left;
-
-        transition: background 1.5s;
-
-        &:hover {
-          opacity: 1;
-          background-position: bottom right;
-        }
       }
 
       .links {

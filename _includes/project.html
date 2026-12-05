@@ -1,9 +1,10 @@
 <div class="project">
   <span class="title">{{ project.title }}</span>
+  {% capture preview %}<img src="{{ "/images/projects/" | append: project.image | relative_url }}" alt=""{% if include.lazy %} loading="lazy"{% endif %} decoding="async">{% endcapture %}
   {% if project.url || project.code || project.article || project.paper %}
-    <a href="{{ project.url || project.code || project.article || project.paper }}" class="preview-image" style="background-image: url('{{ "/images/projects/" | append: project.image | relative_url }}')"></a>
+    <a href="{{ project.url || project.code || project.article || project.paper }}" class="preview-image" aria-label="{{ project.title | escape }}">{{ preview }}</a>
   {% else %}
-    <span class="preview-image" style="background-image: url('{{ "/images/projects/" | append: project.image | relative_url }}')"></span>
+    <span class="preview-image">{{ preview }}</span>
   {% endif %}
   <p>
     {{ project.description | markdownify | remove: '<p>' | remove: '</p>' }}

@@ -25,6 +25,7 @@ exclude:
 # Jekyll skips dotfiles unless they are listed here
 include:
   - .env
+  - _headers
 
 jekyll-mentions:
   base_url: https://twitter.com

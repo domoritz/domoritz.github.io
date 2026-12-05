@@ -36,7 +36,7 @@ During my first year at UW, I received support from the [Fulbright program](http
   {% assign sorted_projects = site.data.projects | sort: 'highlight' %}
   {% for project in sorted_projects %}
     {% if project.highlight %}
-      {% include project.html project=project %}
+      {% include project.html project=project lazy=true %}
     {% endif %}
   {% endfor %}
 </div>
