@@ -221,45 +221,28 @@
       text-align: left;
     }
 
-    /* The date and the location move to a line below the title. */
-    .date-container:not(.cv-talk) {
+    /* The date moves to the right of the title and the location below it. */
+    .date-container {
       flex-wrap: wrap;
-      justify-content: flex-start;
-
-      .fill, h3 {
-        order: -1;
-        flex-basis: 100%;
-      }
+      align-items: baseline;
 
       .date, time {
+        order: 1;
         width: auto;
-        padding-right: 0;
+        padding: 0 0 0 10px;
         color: $grey-color;
       }
 
       .right {
+        order: 2;
+        flex-basis: 100%;
         padding-left: 0;
-      }
-
-      .right:not(:empty)::before {
-        content: "\00a0· ";
       }
     }
 
     /* Positions have no paragraph that separates them. */
-    .date-container:not(.cv-talk) + div:not(.patent) {
+    .date-container + div:not(.patent):not(.date-container) {
       margin-bottom: calc($spacing-unit / 2);
-    }
-
-    /* Talks keep the date on the left, in a narrower column. */
-    .cv-talk {
-      align-items: baseline;
-
-      time {
-        width: 4.5rem;
-        padding-right: 0;
-        text-align: left;
-      }
     }
 
     .ref-container {

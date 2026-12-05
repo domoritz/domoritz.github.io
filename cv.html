@@ -214,7 +214,7 @@ title: CV
   <h3 class="cv-talk-title">{{ title.name }}</h3>
   {% assign sorted_talks = title.items | sort: 'date' | reverse %}
   {% for talk in sorted_talks %}
-    <div class="date-container cv-talk">
+    <div class="date-container">
       <time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: "%b %Y" }}</time>
       <span class="fill">{{ talk.location }}{% if talk.city %}, <small class="muted">{{ talk.city }}</small>{% endif %}</span>
 
