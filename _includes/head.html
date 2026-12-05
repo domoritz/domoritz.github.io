@@ -12,17 +12,4 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 
   <link href="{{ '/styles.css' | relative_url }}" rel="stylesheet">
-  {% comment %}
-  Keeps nav links from flashing a blue underline while the page loads: the
-  browser can style links before the stylesheet arrives and then animate from
-  that state. The inline script also makes the parser wait for the stylesheet.
-  {% endcomment %}
-  <script>
-    document.documentElement.classList.add("loading");
-    addEventListener("load", function() {
-      requestAnimationFrame(function() {
-        document.documentElement.classList.remove("loading");
-      });
-    });
-  </script>
 </head>
