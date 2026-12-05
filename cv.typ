@@ -2,8 +2,7 @@
 //
 // Typst cannot list directories, so the build passes the files in _publications:
 //
-//   typst compile cv.typ assets/dominik_cv.pdf --font-path _fonts \
-//     --input publications="$(ls _publications)"
+//   typst compile cv.typ assets/dominik_cv.pdf --input publications="$(ls _publications)"
 
 #import "@preview/cmarker:0.1.10"
 
@@ -35,7 +34,7 @@
 )
 // The cost avoids a single word on the last line of a paragraph. It only has an effect with
 // optimized line breaks.
-#set text(font: "Inter", size: 10pt, costs: (runt: 1000%))
+#set text(font: "Helvetica Neue", size: 10pt, costs: (runt: 1000%))
 #set par(linebreaks: "optimized")
 // As on the website, strong text and headings are medium instead of bold.
 #set strong(delta: 100)
