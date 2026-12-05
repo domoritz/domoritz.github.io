@@ -1,0 +1,10 @@
+# Cloudflare static asset headers. These files are not fingerprinted, so a
+# replaced image or PDF can be stale for up to a day.
+/images/*
+  Cache-Control: public, max-age=86400
+/papers/*
+  Cache-Control: public, max-age=86400
+/talks/*
+  Cache-Control: public, max-age=86400
+/favicon.*
+  Cache-Control: public, max-age=86400

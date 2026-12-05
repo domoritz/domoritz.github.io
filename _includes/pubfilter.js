@@ -163,6 +163,11 @@
         .slice(0, FACETS[id]);
 
       var el = facet.querySelector("ul");
+
+      // The list is rebuilt, so remember which value has keyboard focus.
+      var active = document.activeElement;
+      var focusedKey = el.contains(active) ? active.getAttribute("data-key") : null;
+
       el.textContent = buckets.length ? "" : "Empty";
 
       var maxDocCount = Math.max.apply(
@@ -174,9 +179,20 @@
 
       buckets.forEach(function(bucket) {
         var child = document.createElement("li");
+        child.classList.toggle("in-query", bucket.in_query);
 
-        var wrap = document.createElement("span");
-        child.appendChild(wrap);
+        var button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("data-key", bucket.key);
+        button.setAttribute("aria-pressed", bucket.in_query);
+        button.onclick = function() {
+          toggleFilter(id, bucket.key);
+        };
+        child.appendChild(button);
+
+        var label = document.createElement("span");
+        label.classList.add("label");
+        button.appendChild(label);
 
         var text = document.createElement("span");
         text.classList.add("limited");
@@ -185,24 +201,23 @@
         var number = document.createElement("span");
         number.classList.add("cnt");
         number.textContent = " (" + bucket.doc_count + ")";
-        wrap.appendChild(text);
-        wrap.appendChild(number);
+        label.appendChild(text);
+        label.appendChild(number);
 
-        var barFull = document.createElement("div");
+        var barFull = document.createElement("span");
         barFull.classList.add("bar-full");
-        child.append(barFull);
+        button.appendChild(barFull);
 
-        var bar = document.createElement("div");
+        var bar = document.createElement("span");
         bar.classList.add("bar");
         bar.style.width = (bucket.doc_count / maxDocCount) * 100 + "%";
-        barFull.append(bar);
-
-        child.classList.toggle("in-query", bucket.in_query);
-        child.onclick = function() {
-          toggleFilter(id, bucket.key);
-        };
+        barFull.appendChild(bar);
 
         el.appendChild(child);
+
+        if (bucket.key === focusedKey) {
+          button.focus();
+        }
       });
     });
   }

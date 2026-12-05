@@ -25,6 +25,16 @@
   &:hover img {
     object-position: bottom right;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+
+    &:hover img {
+      object-position: top left;
+    }
+  }
 }
 
 .projects {
