@@ -1,227 +1,279 @@
 (function() {
-  var pubElems = document.querySelectorAll(".publication");
-  var yearElems = document.querySelectorAll(".year");
+  // Facets and the number of buckets shown for each.
+  var FACETS = { venue_tags: 5, authors: 6, tags: 6, type: 5, awards: 5 };
+  var FIELDS = Object.keys(FACETS).concat("highlight");
 
-  var clearElem = document.getElementById("clear-filters");
-  var highlightElem = document.getElementById("highlight");
+  var data = JSON.parse(document.getElementById("pub-data").textContent);
 
-  var data = [];
-  var allYears = new Set();
-
-  pubElems.forEach(function(element) {
-    var item = JSON.parse(element.getAttribute("data-pub"));
-
-    if (item.highlight) {
-      item.highlight = "Yes";
-    }
-
-    allYears.add(item.year);
-
-    item.element = element;
-
+  data.forEach(function(item) {
+    item.highlight = item.highlight ? ["Yes"] : [];
     item.authors = (item.authors || []).filter(function(d) {
       return d !== "Dominik Moritz";
     });
-
-    data.push(item);
+    FIELDS.forEach(function(field) {
+      item[field] = item[field] || [];
+    });
   });
 
-  var engine = itemsjs(data, {
-    aggregations: {
-      venue_tags: {
-        size: 5
-      },
-      authors: {
-        size: 6
-      },
-      awards: {
-        size: 5
-      },
-      highlight: {
-        size: 1
-      },
-      tags: {
-        size: 6
-      },
-      type: {
-        size: 5
-      }
-    },
-    searchableFields: ["authors", "awards", "tags", "type", "title", "content"]
-  });
+  var facetsElem = document.getElementById("facets");
+  var clearElem = document.getElementById("clear-filters");
+  var highlightElem = document.getElementById("highlight");
+  var ftSearch = document.getElementById("ft-search");
+
+  // The publications are below this script, so they are only available once
+  // the document has been parsed.
+  var pubElems = null;
+  var yearElems = null;
 
   // get default search from URL
   var hash = decodeURIComponent(window.location.hash.substr(1));
 
-  var result = hash.split('&').reduce(function (res, item) {
-      var [key, value] = item.split('=');
-      if (key && value) {
-        if (key in res) {
-          res[key].push(value)
-        } else {
-          res[key] = [value];
-        }
-      }
-      return res;
+  var filters = hash.split("&").reduce(function(res, item) {
+    var [key, value] = item.split("=");
+    if (value && FIELDS.indexOf(key) >= 0) {
+      (res[key] = res[key] || []).push(value);
+    }
+    return res;
   }, {});
 
-  var query = { filters: result };
+  var query = { filters: filters };
 
-  function setAggs(aggs) {
-    document.querySelectorAll("#facets > .facet").forEach(function(facet) {
+  // Lowercase and strip diacritics so that "peter" matches "Péter".
+  function normalize(str) {
+    return str
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase();
+  }
+
+  // The text that is searched: what is visible plus the facets and abstract.
+  function searchText(item) {
+    if (item.text === undefined) {
+      var parts = [];
+      item.element
+        .querySelectorAll("h3, .authors, .venue, .description, .share, .awards")
+        .forEach(function(el) {
+          parts.push(el.textContent);
+        });
+      FIELDS.forEach(function(field) {
+        parts.push(item[field].join(" "));
+      });
+      parts.push(item.content || "");
+      item.text = normalize(parts.join(" "));
+    }
+    return item.text;
+  }
+
+  // Abstracts are large and only needed for search, so load them on demand.
+  var abstractsRequested = false;
+  function loadAbstracts() {
+    if (abstractsRequested) {
+      return;
+    }
+    abstractsRequested = true;
+    fetch("{{ '/publications/abstracts.json' | relative_url }}")
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(abstracts) {
+        data.forEach(function(item) {
+          item.content = abstracts[item.id];
+          delete item.text;
+        });
+        if (query.query) {
+          search();
+        }
+      })
+      .catch(function() {
+        // Search still works on titles, authors, and tags.
+        abstractsRequested = false;
+      });
+  }
+
+  function matches(item, terms) {
+    for (var field in query.filters) {
+      for (var i = 0; i < query.filters[field].length; i++) {
+        if (item[field].indexOf(query.filters[field][i]) < 0) {
+          return false;
+        }
+      }
+    }
+    if (terms.length) {
+      var text = searchText(item);
+      for (var j = 0; j < terms.length; j++) {
+        if (text.indexOf(terms[j]) < 0) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  function toggleFilter(id, key) {
+    var values = query.filters[id] || [];
+    var index = values.indexOf(key);
+    if (index >= 0) {
+      values.splice(index, 1);
+    } else {
+      values.push(key);
+    }
+    if (values.length) {
+      query.filters[id] = values;
+    } else {
+      delete query.filters[id];
+    }
+    search();
+  }
+
+  function setAggs(items) {
+    facetsElem.querySelectorAll(".facet").forEach(function(facet) {
       var id = facet.getAttribute("id");
+      var selected = query.filters[id] || [];
 
-      var buckets = aggs[id].buckets;
+      // Start from all values so that the facets keep their height when
+      // filtering; values without matches are listed with a count of zero.
+      var counts = {};
+      data.forEach(function(item) {
+        item[id].forEach(function(key) {
+          counts[key] = 0;
+        });
+      });
+      items.forEach(function(item) {
+        item[id].forEach(function(key) {
+          counts[key]++;
+        });
+      });
+
+      // selected first, then by count, then alphabetically
+      var buckets = Object.keys(counts)
+        .map(function(key) {
+          return {
+            key: key,
+            doc_count: counts[key],
+            in_query: selected.indexOf(key) >= 0
+          };
+        })
+        .sort(function(a, b) {
+          return (
+            b.in_query - a.in_query ||
+            b.doc_count - a.doc_count ||
+            (a.key < b.key ? -1 : 1)
+          );
+        })
+        .slice(0, FACETS[id]);
 
       var el = facet.querySelector("ul");
-      if (buckets.length === 0) {
-        el.innerHTML = "Empty";
-      } else {
-        el.innerHTML = "";
+      el.textContent = buckets.length ? "" : "Empty";
 
-        buckets.forEach(function(bucket) {
-          if (query.filters[id] && query.filters[id].indexOf(bucket.key) >= 0) {
-            bucket.in_query = true;
-          }
-        });
+      var maxDocCount = Math.max.apply(
+        null,
+        buckets.map(function(bucket) {
+          return bucket.doc_count;
+        })
+      );
 
-        var maxDocCount = Math.max.apply(
-          null,
-          buckets.map(function(bucket) {
-            return bucket.doc_count;
-          })
-        );
+      buckets.forEach(function(bucket) {
+        var child = document.createElement("li");
 
-        buckets.forEach(function(bucket) {
-          var child = document.createElement("li");
+        var wrap = document.createElement("span");
+        child.appendChild(wrap);
 
-          var wrap = document.createElement("span");
-          child.appendChild(wrap);
+        var text = document.createElement("span");
+        text.classList.add("limited");
+        text.textContent = bucket.key;
+        text.setAttribute("title", bucket.key);
+        var number = document.createElement("span");
+        number.classList.add("cnt");
+        number.textContent = " (" + bucket.doc_count + ")";
+        wrap.appendChild(text);
+        wrap.appendChild(number);
 
-          var text = document.createElement("span");
-          text.classList.add("limited");
-          text.innerText = bucket.key;
-          text.setAttribute("title", bucket.key);
-          var number = document.createElement("span");
-          number.classList.add("cnt");
-          number.innerText = " (" + bucket.doc_count + ")";
-          wrap.appendChild(text);
-          wrap.appendChild(number);
+        var barFull = document.createElement("div");
+        barFull.classList.add("bar-full");
+        child.append(barFull);
 
-          var barFull = document.createElement("div");
-          barFull.classList.add("bar-full");
-          child.append(barFull);
+        var bar = document.createElement("div");
+        bar.classList.add("bar");
+        bar.style.width = (bucket.doc_count / maxDocCount) * 100 + "%";
+        barFull.append(bar);
 
-          var bar = document.createElement("div");
-          bar.classList.add("bar");
-          bar.style.width = "" + (bucket.doc_count / maxDocCount) * 100 + "%";
-          barFull.append(bar);
+        child.classList.toggle("in-query", bucket.in_query);
+        child.onclick = function() {
+          toggleFilter(id, bucket.key);
+        };
 
-          if (bucket.in_query) {
-            child.classList.add("in-query");
-
-            // remove filter
-            child.onclick = function() {
-              query.filters[id].splice(
-                query.filters[id].indexOf(bucket.key),
-                1
-              );
-              if (query.filters[id].length === 0) {
-                delete query.filters[id];
-              }
-              search(query);
-            };
-          } else {
-            // add to filter
-            child.onclick = function() {
-              if (query.filters[id]) {
-                query.filters[id].push(bucket.key);
-              } else {
-                query.filters[id] = [bucket.key];
-              }
-              search(query);
-            };
-          }
-
-          el.appendChild(child);
-        });
-      }
+        el.appendChild(child);
+      });
     });
   }
 
-  var ftSearch = document.getElementById("ft-search");
-  ftSearch.oninput = function() {
-    var val = ftSearch.value;
-
-    if (val) {
-      query.query = val;
-    } else {
-      delete query.query;
-    }
-
-    search(query);
-  }
-
-  function search(query) {
-    console.time("Search");
-
-    var result = engine.search(Object.assign({ per_page: data.length }, query));
-
-    setAggs(result.data.aggregations);
-
-    var counter = pubElems.length - result.data.items.length;
-
-    document.getElementById("count_hidden").innerText = counter;
-    document.getElementById("count_total").innerText = pubElems.length;
-
-    pubElems.forEach(function(element) {
-      element.classList.add("hidden");
-    });
+  function search() {
+    // Search needs the publication elements, which exist once the page is parsed.
+    var terms = pubElems && query.query ? normalize(query.query).split(/\s+/).filter(Boolean) : [];
 
     var visibleYears = {};
-    result.data.items.forEach(function(item) {
-      item.element.classList.remove("hidden");
-      visibleYears[item.year] = 1;
+    var items = data.filter(function(item) {
+      var visible = matches(item, terms);
+      if (visible) {
+        visibleYears[item.year] = true;
+      }
+      if (item.element) {
+        item.element.classList.toggle("hidden", !visible);
+      }
+      return visible;
     });
 
-    yearElems.forEach(function(element) {
-      element.classList.add("hidden");
-    });
-    allYears.forEach(function(year) {
-      if (year in visibleYears) {
-        document.getElementById("y" + year).classList.remove("hidden");
-      }
-    });
+    setAggs(items);
+
+    document.getElementById("count_hidden").textContent = data.length - items.length;
+    document.getElementById("count_total").textContent = data.length;
+
+    if (yearElems) {
+      yearElems.forEach(function(element) {
+        element.classList.toggle("hidden", !(element.id.substr(1) in visibleYears));
+      });
+    }
 
     // show or hide notification about filtered papers
-    if (Object.keys(query.filters).length || query.query) {
-      clearElem.classList.remove("hidden");
-    } else {
-      clearElem.classList.add("hidden");
-    }
+    var filtered = Object.keys(query.filters).length || query.query;
+    clearElem.classList.toggle("hidden", !filtered);
 
     highlightElem.checked = !!query.filters.highlight;
-
-    console.timeEnd("Search");
   }
 
+  ftSearch.onfocus = loadAbstracts;
+  ftSearch.oninput = function() {
+    loadAbstracts();
+    query.query = ftSearch.value.trim();
+    search();
+  };
+
   highlightElem.onchange = function() {
-    if (highlightElem.checked) {
-      query.filters.highlight = ["Yes"];
-    } else {
-      delete query.filters.highlight;
-    }
-    search(query);
+    toggleFilter("highlight", "Yes");
   };
 
   clearElem.onclick = function() {
     query = { filters: {} };
     ftSearch.value = "";
-    search(query);
+    search();
   };
 
-  search(query);
+  search();
 
-  document.getElementById("facets").classList.remove("hidden");
+  facetsElem.classList.remove("hidden");
   document.getElementById("only-highlight").classList.remove("hidden");
+
+  document.addEventListener("DOMContentLoaded", function() {
+    pubElems = document.querySelectorAll(".publication");
+    yearElems = document.querySelectorAll(".year");
+    pubElems.forEach(function(element, i) {
+      data[i].element = element;
+    });
+    // The browser may have restored a search term, e.g. on back navigation.
+    if (ftSearch.value.trim()) {
+      loadAbstracts();
+      query.query = ftSearch.value.trim();
+    }
+    search();
+  });
 })();

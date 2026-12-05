@@ -1,8 +1,7 @@
 {% assign pub_year = pub.date | date: "%Y" %}
 {% capture anchor %}{% if pub.id %}{{ pub.id }}{% else %}{{ (pub.title | slugify) }}{% endif %}{% endcapture %}
 
-{% capture pub_json %}{"title":{{ pub.title | jsonify }},"year":{{ pub_year | plus: 0 | jsonify }}{% if pub.authors %},"authors":{{ pub.authors | jsonify }}{% endif %}{% if pub.awards %},"awards":{{ pub.awards | jsonify }}{% endif %}{% if pub.tags %},"tags":{{ pub.tags | jsonify }}{% endif %}{% if pub.type %},"type":{{ pub.type | jsonify }}{% endif %}{% if pub.venue_tags %},"venue_tags":{{ pub.venue_tags | jsonify }}{% endif %}{% if pub.highlight %},"highlight":{{ pub.highlight | jsonify }}{% endif %},"content":{{ pub.content | strip_html | normalize_whitespace | jsonify }}}{% endcapture %}
-<div class="publication" data-pub='{{ pub_json | escape }}'>
+<div class="publication">
   {% assign pdf_url = pub.pdf %}
   {% if pdf_url == nil and pub.arxiv %}{% capture pdf_url %}https://arxiv.org/pdf/{{ pub.arxiv }}{% endcapture %}{% endif %}
   {% if pdf_url %}

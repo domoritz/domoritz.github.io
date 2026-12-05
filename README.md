@@ -35,6 +35,13 @@ For a supplied cover image without a public PDF, set `preview_image` to its
 repository-relative path. Keep these originals in `scripts/paper-preview-sources/`,
 which is excluded from the built site; the preview is displayed without a PDF link.
 
+## Icons
+
+Icons are a subset of Font Awesome, inlined into the stylesheet as CSS masks
+(`_sass/_icons.scss`) rather than loaded as webfonts. The markup is the usual
+`<i class="fas fa-link"></i>`. To use a new icon, add it to `ICONS` in
+`scripts/generate-icons.py` and run `python3 scripts/generate-icons.py`.
+
 ## Write
 
 ```

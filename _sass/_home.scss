@@ -96,21 +96,6 @@
         line-height: 1.2;
       }
 
-      .preview-image {
-        display: block;
-        width: 100%;
-        height: 0;
-        padding-top: 60%;
-        border: 1px solid #f1f1f1;
-        background-size: cover;
-        background-position: top left;
-        transition: background 1.5s;
-
-        &:hover {
-          background-position: bottom right;
-        }
-      }
-
       .links {
         font-size: 0.8em;
 
