@@ -30,8 +30,6 @@ jobs:
           bundle install
           bundle exec jekyll build
 
-      # Pull requests only build the site. Optimizing it is slow and deploying it would
-      # replace production.
       - name: Optimize site
         if: github.event_name == 'push'
         run: npx @divriots/jampack _site
