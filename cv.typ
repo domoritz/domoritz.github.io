@@ -171,6 +171,7 @@
     side: position.location,
     strong(position.company),
     [#position.title#if "short_desc" in position [, #md(position.short_desc)]],
+    if "impact" in position { muted(position.impact) },
   )
 }
 

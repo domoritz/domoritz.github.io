@@ -4,7 +4,8 @@
   location: Pittsburgh, PA
   description: In the Fall of 2020, I started on the faculty at the Human-Computer-Interaction Institute.
   short_desc: "Human Computer Interaction Institute, [Data Interaction Group](https://dig.cmu.edu)"
-- title: Research Scientist
+  impact: I co-direct this group and the Master of Computational Data Science program, and advise PhD students who build tools for visualization, data analysis, and accessibility.
+- title: Research Manager
   years: 2019-present
   company: Apple
   location: Seattle, WA and Pittsburgh, PA
@@ -12,6 +13,7 @@
   skills:
     - Machine Learning
   short_desc: AIML visualization team
+  impact: My team does research on visualization, machine learning interpretability, and human-AI interaction, and turns it into frameworks, design guidelines, and open-source tools.
 - title: Researcher
   years: 2019
   company: Streamlit

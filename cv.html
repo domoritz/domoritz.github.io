@@ -42,6 +42,7 @@ title: CV
   </div>
   <div>
     {{pos.title}}{% if pos.short_desc %}, {{ pos.short_desc | markdownify | remove: '<p>' | remove: '</p>' }}{% endif %}
+    {% if pos.impact %}<br/><span class="muted">{{ pos.impact }}</span>{% endif %}
   </div>
   <!-- <p>
     {% if pos.mentors %}

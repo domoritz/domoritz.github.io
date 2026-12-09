@@ -1,7 +1,7 @@
 # Text shared by the HTML (cv.html) and PDF (cv.typ) versions of the CV.
 # The research area and service are Markdown.
 
-tagline: Professor at CMU HCII and Research Manager at Apple.
+tagline: Assistant Professor at CMU HCII and Research Manager at Apple.
 
 contact:
   - icon: fa-globe
@@ -21,7 +21,7 @@ contact:
     url: https://vis.social/@dom
 
 research_area: >-
-  To enhance people's ability to understand and communicate large and complex data, I develop methods that richly integrate the capabilities of both people and machines. I combine methods from **visualization**, **data management**, **programming languages**, and **human-computer interaction** to enable effective methods for data analysis and communication. My systems have won awards at premier academic venues, and are used by journalists, data enthusiasts, developers, educators, and the data science community.
+  I research, design, and build systems and languages that make data easier to analyze, visualize, and communicate. My work spans **visualization**, **data systems**, **programming languages**, and **human-computer interaction**. My systems make interactive visualization scale to large data, make data accessible to people with disabilities, help people understand machine learning models, and combine the strengths of people and AI in data analysis. Systems I helped create, such as Vega-Lite, Mosaic, and Swift Charts, are widely used, and my work has received multiple best-paper awards and two test-of-time awards.
 
 service: >-
   Reviewer for ACM CHI, IEEE VIS, TVCG, EuroVis, PacificVis, Computers & Graphics, HILDA, and DSIA. Panelist for National Science Foundation.
